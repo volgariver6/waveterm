@@ -29,6 +29,7 @@ import { cn, makeIconClass } from "@/util/util";
 import * as jotai from "jotai";
 import * as React from "react";
 import { BlockEnv } from "./blockenv";
+import { BlockFrame_Title } from "./blockframe-title";
 import { BlockFrameProps } from "./blocktypes";
 
 function handleHeaderContextMenu(
@@ -220,7 +221,7 @@ const BlockFrame_Header = ({
     const metaFrameTitle = jotai.useAtomValue(waveEnv.getBlockMetaKeyAtom(nodeModel.blockId, "frame:title"));
     const metaFrameIcon = jotai.useAtomValue(waveEnv.getBlockMetaKeyAtom(nodeModel.blockId, "frame:icon"));
     const metaConnection = jotai.useAtomValue(waveEnv.getBlockMetaKeyAtom(nodeModel.blockId, "connection"));
-    let viewName = util.useAtomValueSafe(viewModel?.viewName) ?? blockViewToName(metaView);
+    let viewName = util.useAtomValueSafe(viewModel?.viewName) || blockViewToName(metaView);
     let viewIconUnion = util.useAtomValueSafe(viewModel?.viewIcon) ?? blockViewToIcon(metaView);
     const preIconButton = util.useAtomValueSafe(viewModel?.preIconButton);
     const useTermHeader = util.useAtomValueSafe(viewModel?.useTermHeader);
@@ -233,7 +234,7 @@ const BlockFrame_Header = ({
     const iconColor = jotai.useAtomValue(waveEnv.getBlockMetaKeyAtom(nodeModel.blockId, "icon:color"));
     const dragHandleRef = preview ? null : nodeModel.dragHandleRef;
     const isTerminalBlock = metaView === "term";
-    viewName = metaFrameTitle ?? viewName;
+    viewName = metaFrameTitle || viewName;
     viewIconUnion = metaFrameIcon ?? viewIconUnion;
 
     React.useEffect(() => {
@@ -286,6 +287,7 @@ const BlockFrame_Header = ({
                 </div>
             )}
             <HeaderTextElems viewModel={viewModel} blockId={nodeModel.blockId} preview={preview} error={error} />
+            <BlockFrame_Title blockId={nodeModel.blockId} defaultTitle={viewName} />
             <HeaderEndIcons viewModel={viewModel} nodeModel={nodeModel} blockId={nodeModel.blockId} />
         </div>
     );

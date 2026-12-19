@@ -75,6 +75,7 @@
             flex-direction: column;
 
             .block-frame-default-header {
+                position: relative;
                 max-height: var(--header-height);
                 min-height: var(--header-height);
                 display: flex;
@@ -225,6 +226,55 @@
                         .wave-button {
                             font-size: 11px;
                         }
+                    }
+                }
+
+                .block-frame-title-wrapper {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    z-index: 1;
+                    display: flex;
+                    width: 40%;
+                    min-width: 0;
+                    justify-content: center;
+                    transform: translate(-50%, -50%);
+                    pointer-events: none;
+
+                    .block-frame-title {
+                        max-width: 100%;
+                        padding: 1px 4px;
+                        overflow: hidden;
+                        border-radius: 2px;
+                        background: var(--block-bg-color);
+                        font-size: 11px;
+                        font-weight: 500;
+                        opacity: 0.85;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                        cursor: pointer;
+                        pointer-events: auto;
+                        user-select: none;
+
+                        &:hover {
+                            background: var(--highlight-bg-color);
+                            opacity: 1;
+                        }
+                    }
+
+                    .block-frame-title-input {
+                        width: 100%;
+                        min-width: 0;
+                        padding: 1px 4px;
+                        border: 1px solid var(--accent-color);
+                        border-radius: 2px;
+                        outline: none;
+                        background: var(--block-bg-color);
+                        color: var(--main-text-color);
+                        font: var(--header-font);
+                        font-size: 11px;
+                        text-align: center;
+                        pointer-events: auto;
                     }
                 }
 

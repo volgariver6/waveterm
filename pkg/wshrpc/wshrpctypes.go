@@ -166,6 +166,7 @@ type WshRpcInterface interface {
 
 	// block focus
 	SetBlockFocusCommand(ctx context.Context, blockId string) error
+	MagnifyBlockCommand(ctx context.Context, blockId string) error
 	GetFocusedBlockDataCommand(ctx context.Context) (*FocusedBlockData, error)
 
 	// rtinfo
@@ -341,7 +342,6 @@ type CommandEventReadHistoryData struct {
 	MaxItems int    `json:"maxitems"`
 }
 
-
 type CpuDataRequest struct {
 	Id    string `json:"id"`
 	Count int    `json:"count"`
@@ -451,9 +451,13 @@ type BlockInfoData struct {
 }
 
 type WaveNotificationOptions struct {
-	Title  string `json:"title,omitempty"`
-	Body   string `json:"body,omitempty"`
-	Silent bool   `json:"silent,omitempty"`
+	Title       string `json:"title,omitempty"`
+	Body        string `json:"body,omitempty"`
+	Silent      bool   `json:"silent,omitempty"`
+	Magnified   bool   `json:"magnified,omitempty"`
+	WorkspaceId string `json:"workspaceid,omitempty"`
+	TabId       string `json:"tabid,omitempty"`
+	BlockId     string `json:"blockid,omitempty"`
 }
 
 type VDomUrlRequestData struct {

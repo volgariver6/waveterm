@@ -106,6 +106,23 @@ export class TabClient extends WshClient {
         layoutModel.focusNode(node.id);
     }
 
+    async handle_magnifyblock(rh: RpcResponseHelper, blockId: string): Promise<void> {
+        const layoutModel = getLayoutModelForStaticTab();
+        if (!layoutModel) {
+            throw new Error("Layout model not found");
+        }
+
+        const node = layoutModel.getNodeByBlockId(blockId);
+        if (!node) {
+            throw new Error(`Block not found in tab: ${blockId}`);
+        }
+
+        layoutModel.focusNode(node.id);
+        if (layoutModel.magnifiedNodeId !== node.id) {
+            layoutModel.magnifyNodeToggle(node.id);
+        }
+    }
+
     async handle_getfocusedblockdata(rh: RpcResponseHelper): Promise<FocusedBlockData> {
         const layoutModel = getLayoutModelForStaticTab();
         if (!layoutModel) {

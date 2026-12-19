@@ -6,9 +6,15 @@ import { RpcResponseHelper, WshClient } from "@/app/store/wshclient";
 import { RpcApi } from "@/app/store/wshclientapi";
 import { Notification, net, safeStorage, shell } from "electron";
 import { getResolvedUpdateChannel } from "emain/updater";
+import { handleWaveNotificationClick } from "./emain-notify";
 import { unamePlatform } from "./emain-platform";
 import { getWebContentsByBlockId, webGetSelector } from "./emain-web";
-import { createBrowserWindow, getWaveWindowById, getWaveWindowByWorkspaceId } from "./emain-window";
+import {
+    createBrowserWindow,
+    getWaveWindowById,
+    getWaveWindowByTabId,
+    getWaveWindowByWorkspaceId,
+} from "./emain-window";
 
 export class ElectronWshClientType extends WshClient {
     constructor() {
@@ -32,11 +38,31 @@ export class ElectronWshClientType extends WshClient {
     }
 
     async handle_notify(rh: RpcResponseHelper, notificationOptions: WaveNotificationOptions) {
-        new Notification({
+        const notification = new Notification({
             title: notificationOptions.title,
             body: notificationOptions.body,
             silent: notificationOptions.silent,
-        }).show();
+        });
+        notification.on("click", () => {
+            notification.close();
+            handleWaveNotificationClick(notificationOptions, {
+                getWaveWindowByWorkspaceId,
+                getWaveWindowByTabId,
+                setBlockFocus: (tabId: string, blockId: string) =>
+                    RpcApi.SetBlockFocusCommand(ElectronWshClient, blockId, {
+                        route: `tab:${tabId}`,
+                        timeout: 2000,
+                    }),
+                magnifyBlock: (tabId: string, blockId: string) =>
+                    RpcApi.MagnifyBlockCommand(ElectronWshClient, blockId, {
+                        route: `tab:${tabId}`,
+                        timeout: 2000,
+                    }),
+            }).catch((err) => {
+                console.error("notify click: failed to focus notification target", err);
+            });
+        });
+        notification.show();
     }
 
     async handle_getupdatechannel(rh: RpcResponseHelper): Promise<string> {

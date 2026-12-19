@@ -151,12 +151,7 @@ export class WaveTabView extends WebContentsView {
             this.isInitialized = true;
             console.log("tabview init", Date.now() - this.createdTs + "ms");
         });
-        this.waveReadyPromise = new Promise((resolve, _) => {
-            this.waveReadyResolve = resolve;
-        });
-        this.waveReadyPromise.then(() => {
-            this.isWaveReady = true;
-        });
+        this.resetWaveReady();
         const wcId = this.webContents.id;
         wcIdToWaveTabMap.set(wcId, this);
         if (isDevVite) {
@@ -170,6 +165,16 @@ export class WaveTabView extends WebContentsView {
             this.isDestroyed = true;
         });
         this.setBackgroundColor(computeBgColor(fullConfig));
+    }
+
+    resetWaveReady() {
+        this.isWaveReady = false;
+        this.waveReadyPromise = new Promise((resolve, _) => {
+            this.waveReadyResolve = resolve;
+        });
+        this.waveReadyPromise.then(() => {
+            this.isWaveReady = true;
+        });
     }
 
     get waveTabId(): string {

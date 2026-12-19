@@ -1589,6 +1589,7 @@ declare global {
         "debug:panictype"?: string;
         "block:view"?: string;
         "block:controller"?: string;
+        "block:subblock"?: boolean;
         "ai:backendtype"?: string;
         "ai:local"?: boolean;
         "wsh:cmd"?: string;
@@ -2065,6 +2066,10 @@ declare global {
         title?: string;
         body?: string;
         silent?: boolean;
+        magnified?: boolean;
+        workspaceid?: string;
+        tabid?: string;
+        blockid?: string;
     };
 
     // waveobj.WaveObj

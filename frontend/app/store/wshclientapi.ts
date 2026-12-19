@@ -624,6 +624,12 @@ export class RpcApiType {
         return client.wshRpcCall("macosversion", null, opts);
     }
 
+    // command "magnifyblock" [call]
+    MagnifyBlockCommand(client: WshClient, data: string, opts?: RpcOpts): Promise<void> {
+        if (this.mockClient) return this.mockClient.mockWshRpcCall(client, "magnifyblock", data, opts);
+        return client.wshRpcCall("magnifyblock", data, opts);
+    }
+
     // command "makedraftfromlocal" [call]
     MakeDraftFromLocalCommand(client: WshClient, data: CommandMakeDraftFromLocalData, opts?: RpcOpts): Promise<CommandMakeDraftFromLocalRtnData> {
         if (this.mockClient) return this.mockClient.mockWshRpcCall(client, "makedraftfromlocal", data, opts);
